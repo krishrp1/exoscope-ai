@@ -47,7 +47,9 @@ def install_error_handlers(app: FastAPI) -> None:
         if request.method == "POST" and request.url.path.startswith("/api/predict"):
             from .settings import get_settings
             limit = get_settings().predict_per_minute
-            ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[0].strip()
+            # The last X-Forwarded-For hop is the one our hosting proxy added; earlier hops are whatever
+            # the caller sent, so keying on the first let a script dodge the limit by faking it.
+            ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "?")).split(",")[-1].strip()
             q, now = hits[ip], time.monotonic()
             while q and now - q[0] > 60:
                 q.popleft()

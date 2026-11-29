@@ -12,6 +12,7 @@ import numpy as np
 import pytest
 
 os.environ.setdefault("EXOSCOPE_PREDICT_PER_MINUTE", "100000")  # the suite fires many predictions from one client
+os.environ.setdefault("EXOSCOPE_TRAINING_ENABLED", "true")  # off by default; the suite exercises training
 
 from backend.ml.preprocessing import PreprocessConfig, process_light_curve
 

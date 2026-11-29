@@ -405,6 +405,15 @@ def test_predict_rate_limit(client, monkeypatch):
     assert codes[:2] == [422, 422] and codes[2] == 429
 
 
+def test_predict_rate_limit_ignores_spoofed_forwarded_hops(client, monkeypatch):
+    from backend.api.settings import get_settings
+    monkeypatch.setattr(get_settings(), "predict_per_minute", 2)
+    # a caller faking a new first hop each time is still the same client to the proxy (the last hop)
+    codes = [client.post("/api/predict", json={}, headers={"x-forwarded-for": f"198.51.100.{i}, 203.0.113.20"}).status_code
+             for i in range(3)]
+    assert codes[:2] == [422, 422] and codes[2] == 429
+
+
 def test_recent_predictions_hide_upload_filenames(client):
     from backend.api.state import state
     state.recent_predictions.clear()

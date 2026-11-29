@@ -127,6 +127,7 @@ Copy `.env.example` to `.env` to change backend settings; the frontend reads `fr
 | `EXOSCOPE_MAX_UPLOAD_ROWS` | `500000` | Upload row limit |
 | `EXOSCOPE_MAX_BATCH_SIZE` | `25` | Samples per batch prediction |
 | `EXOSCOPE_LOG_LEVEL` | `INFO` | Backend log level |
+| `EXOSCOPE_TRAINING_ENABLED` | `false` | Allow `/api/training/start`. Its endpoints have no login, so turn it on only locally (`.env.example` does) |
 | `EXOSCOPE_DATA_DIR`, `EXOSCOPE_MODELS_DIR`, `EXOSCOPE_ARTIFACTS_DIR` | `data`, `backend/saved_models`, `backend/artifacts` | Path overrides |
 | `PORT` | `8000` | Backend port (`scripts/start_backend.sh`) |
 | `NEXT_PUBLIC_API_BASE_URL` | `http://localhost:8000` | Where the browser finds the backend (set at build time) |

@@ -12,8 +12,9 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,https://exoscope-ai.vercel.app"
     # Vercel preview deployments; CORSMiddleware does not understand "*.vercel.app" in cors_origins.
     cors_origin_regex: str = r"https://exoscope-ai[a-z0-9-]*\.vercel\.app"
-    # Free hosting cannot retrain; set EXOSCOPE_TRAINING_ENABLED=false there so visitors cannot overwrite the model.
-    training_enabled: bool = True
+    # Off unless asked for: the training endpoints have no login, so anyone who can reach the API could
+    # overwrite the model. Set EXOSCOPE_TRAINING_ENABLED=true in a local .env to train.
+    training_enabled: bool = False
     max_train_epochs: int = 300  # lower this on small instances; a run must finish inside the memory/time budget
     max_upload_mb: float = 10.0
     max_upload_rows: int = 500_000
