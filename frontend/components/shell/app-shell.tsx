@@ -13,6 +13,7 @@ import { useApi } from "@/hooks/use-api";
 import { api } from "@/lib/api";
 import { NAV_ITEMS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { DevViewButton } from "@/dev-view/header-button";
 
 function Brand({ compact = false }: { compact?: boolean }) {
   return (
@@ -173,6 +174,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <p className="truncate text-sm font-medium">{current?.label ?? "Observatory"}</p>
             <p className="hidden truncate text-xs text-muted-foreground sm:block">{current?.description}</p>
           </div>
+          <DevViewButton />
           <CommandPalette />
           <BackendStatus />
         </header>

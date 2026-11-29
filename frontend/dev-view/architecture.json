@@ -1,0 +1,218 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": {
+  "name": "ExoScope AI",
+  "summary": "Classifies Kepler transit signals with a convolutional neural network. Visitors pick a catalogued signal or upload a light curve, and see the predicted class, the processing stages and which parts of the curve drove the decision. A training monitor shows the model's last training run.",
+  "pattern": {
+   "text": "Two deployables. A Next.js App Router frontend renders the landing page and the /observatory pages, which call a FastAPI backend over HTTP and one WebSocket. The backend loads a TensorFlow model once at startup and keeps all state in process memory and on-disk artifacts. No database and no accounts.",
+   "evidence": "verified",
+   "sourceRefs": [
+    { "path": "frontend/lib/api.ts", "symbol": "request" },
+    { "path": "backend/main.py", "symbol": "lifespan" },
+    { "path": "backend/api/state.py", "symbol": "AppState" }
+   ]
+  },
+  "deploy": {
+   "text": "Frontend on Vercel. Backend on Render's free tier (Oregon) as one Uvicorn worker with training disabled and tight upload limits; Render health-checks /api/health. The free backend sleeps when idle, so the frontend retries reads.",
+   "evidence": "verified",
+   "sourceRefs": [{ "path": "render.yaml" }, { "path": "frontend/lib/api.ts", "symbol": "READ_ATTEMPTS" }]
+  }
+ },
+ "entryPoints": [
+  { "name": "Frontend root layout", "detail": "Fonts, metadata and viewport for every page.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/app/layout.tsx", "symbol": "RootLayout" }] },
+  { "name": "Landing page", "detail": "The / route: the moon hero, interactive explainers, the Detection Studio capture and FAQ.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/app/page.tsx", "symbol": "LandingPage" }] },
+  { "name": "Observatory shell", "detail": "Layout for /observatory/*: sidebar, command palette, loading and error boundaries.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/app/observatory/layout.tsx", "symbol": "ObservatoryLayout" }, { "path": "frontend/components/shell/app-shell.tsx", "symbol": "AppShell" }] },
+  { "name": "Backend app", "detail": "FastAPI app with a lifespan that loads the model and dataset samples once; error handlers, rate-limit middleware, CORS, four routers and /api/health.", "evidence": "verified", "sourceRefs": [{ "path": "backend/main.py", "symbol": "lifespan" }, { "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] },
+  { "name": "Container entry", "detail": "Root main.py re-exports the backend app so uvicorn main:app works from the repository root.", "evidence": "verified", "sourceRefs": [{ "path": "main.py" }] }
+ ],
+ "folders": [
+  { "path": "frontend/app", "responsibility": "Landing page and the /observatory routes", "evidence": "verified" },
+  { "path": "frontend/components", "responsibility": "Page bodies, landing sections, charts, prediction UI, shell", "evidence": "verified" },
+  { "path": "frontend/lib", "responsibility": "Typed API client, CSV helpers, formatting, navigation", "evidence": "verified" },
+  { "path": "frontend/hooks", "responsibility": "useApi / useAction and the training WebSocket hook", "evidence": "verified" },
+  { "path": "backend/api", "responsibility": "Routers, request schemas, settings, in-memory state, training manager, upload parsing, error handling", "evidence": "verified" },
+  { "path": "backend/ml", "responsibility": "Preprocessing, model definition, training, evaluation, prediction, explanations", "evidence": "verified" },
+  { "path": "backend/saved_models", "responsibility": "Trained model weights", "evidence": "verified" },
+  { "path": "backend/artifacts", "responsibility": "Metrics, plots and training history from the last run", "evidence": "verified" }
+ ],
+ "stack": [
+  { "layer": "Frontend", "items": [
+   { "name": "Next.js (App Router)", "package": "next", "role": "Pages; cacheComponents and partial prefetching enabled", "evidence": "verified", "sourceRefs": [{ "path": "frontend/next.config.ts" }] },
+   { "name": "React", "package": "react", "role": "UI", "evidence": "verified" },
+   { "name": "Plotly (react-plotly.js)", "package": "react-plotly.js", "role": "Light-curve plots, loaded client-side only", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/charts/plot.tsx" }] },
+   { "name": "Recharts", "package": "recharts", "role": "Training history and class charts", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/charts/history-charts.tsx" }] },
+   { "name": "Motion", "package": "motion", "role": "Animations", "evidence": "verified" },
+   { "name": "Tailwind CSS v4 + Base UI", "package": "@base-ui/react", "role": "Styling and primitives", "evidence": "verified" }
+  ]},
+  { "layer": "Backend", "items": [
+   { "name": "FastAPI + Pydantic", "package": "fastapi", "role": "HTTP and WebSocket API, request validation", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/schemas.py", "symbol": "PredictRequest" }] },
+   { "name": "Uvicorn", "package": "uvicorn", "role": "ASGI server (started from render.yaml, not imported)", "evidence": "verified", "sourceRefs": [{ "path": "render.yaml" }] },
+   { "name": "pydantic-settings", "package": "pydantic-settings", "role": "EXOSCOPE_* environment configuration", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "Settings" }] },
+   { "name": "python-multipart", "package": "python-multipart", "role": "Multipart parsing for file uploads (used by FastAPI, not imported directly)", "evidence": "inferred", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict_upload" }] }
+  ]},
+  { "layer": "Machine learning", "items": [
+   { "name": "TensorFlow (CPU)", "package": "tensorflow-cpu", "role": "CNN model, inference and training", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/model.py", "symbol": "build_model" }] },
+   { "name": "NumPy, pandas, SciPy", "package": "numpy", "role": "Light-curve processing", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/preprocessing.py", "symbol": "process_light_curve" }] },
+   { "name": "Astropy", "package": "astropy", "role": "Box Least Squares period search when no ephemeris is given", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/preprocessing.py", "symbol": "estimate_ephemeris" }] },
+   { "name": "scikit-learn, matplotlib", "package": "scikit-learn", "role": "Metrics and plots at the end of a training run", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/evaluate.py" }] }
+  ]},
+  { "layer": "Tooling", "items": [
+   { "name": "Vitest + Testing Library", "package": "vitest", "role": "Frontend tests (API client, CSV, format, components, training stream)", "evidence": "verified", "sourceRefs": [{ "path": "frontend/vitest.config.ts" }] },
+   { "name": "pytest", "role": "Backend tests (API, preprocessing, model, explainability)", "evidence": "verified", "sourceRefs": [{ "path": "pytest.ini" }] },
+   { "name": "ESLint", "package": "eslint", "role": "Frontend linting", "evidence": "verified", "sourceRefs": [{ "path": "frontend/eslint.config.mjs" }] },
+   { "name": "CI", "role": "No CI workflow in the repository.", "evidence": "not_found" },
+   { "name": "Monitoring", "role": "Backend logs through Python logging; no monitoring service.", "evidence": "not_found" }
+  ]}
+ ],
+ "decisions": [
+  { "title": "Load the model once, never train during inference", "detail": "The lifespan loads the predictor and dataset samples at startup; predictions reuse them.", "tradeoff": "Fast predictions after a slow cold start; a new model needs a restart or a completed training run.", "evidence": "verified", "sourceRefs": [{ "path": "backend/main.py", "symbol": "lifespan" }] },
+  { "title": "Training off by default", "detail": "The training endpoints have no login, so they refuse requests unless EXOSCOPE_TRAINING_ENABLED is true.", "tradeoff": "The public deployment can't be used to overwrite the model; the training page shows the saved last run instead.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "_require_training_enabled" }, { "path": "backend/api/settings.py", "symbol": "Settings" }] },
+  { "title": "Two predictions at a time", "detail": "A bounded semaphore admits two predictions; the rest get 503 server_busy.", "tradeoff": "Keeps the 512 MB free instance alive under load at the cost of rejecting bursts.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "_run" }] },
+  { "title": "Retry reads, not writes", "detail": "The client retries GETs up to 3 times with 30-second timeouts (to ride out a sleeping backend) and gives writes one 120-second attempt.", "tradeoff": "Slow first load after idle instead of an error; predictions are never sent twice.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "request" }] },
+  { "title": "Uploads parsed as numbers only", "detail": "Uploaded files are decoded as text and parsed into numeric columns; nothing is evaluated.", "tradeoff": "Only delimited text is accepted; other formats are rejected with help text.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/uploads.py", "symbol": "parse_csv" }] }
+ ],
+ "hld": {
+  "boundaries": [
+   { "id": "browser", "label": "Browser", "description": "Untrusted. Renders pages, plots and uploads.", "evidence": "verified" },
+   { "id": "vercel", "label": "Vercel", "description": "Serves the Next.js frontend. Holds no secrets; the API URL is public.", "evidence": "verified" },
+   { "id": "render", "label": "Render (one worker)", "description": "FastAPI backend with the model, dataset samples and artifacts on local disk.", "evidence": "verified" }
+  ],
+  "nodes": [
+   { "id": "pages", "label": "Frontend pages", "kind": "client", "boundary": "browser", "x": 100, "y": 240, "responsibility": "Landing and observatory pages: detect, light curves, compare, dataset, performance, training.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/pages/detect.tsx", "symbol": "DetectPage" }] },
+   { "id": "apiClient", "label": "API client", "kind": "client", "boundary": "browser", "x": 100, "y": 400, "responsibility": "Typed fetch with timeouts and read retries; WebSocket hook with backoff.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "api" }, { "path": "frontend/hooks/use-training-stream.ts", "symbol": "useTrainingStream" }] },
+   { "id": "nextServer", "label": "Next.js on Vercel", "kind": "server", "boundary": "vercel", "x": 100, "y": 60, "responsibility": "Serves the frontend; no API routes of its own.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/next.config.ts" }] },
+   { "id": "middleware", "label": "Middleware", "kind": "server", "boundary": "render", "x": 370, "y": 400, "responsibility": "CORS, per-IP rate limit on POST /api/predict*, JSON errors, catch-all 500.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] },
+   { "id": "predictApi", "label": "Predict routes", "kind": "server", "boundary": "render", "x": 600, "y": 200, "responsibility": "Sample, inline, upload and batch predictions; recent predictions.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict" }] },
+   { "id": "readApi", "label": "Dataset + model routes", "kind": "server", "boundary": "render", "x": 600, "y": 340, "responsibility": "Dataset stats and samples; model status, metrics and plots; health.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_dataset.py", "symbol": "dataset_stats" }, { "path": "backend/api/routes_model.py", "symbol": "model_status" }] },
+   { "id": "trainingApi", "label": "Training routes + WS", "kind": "server", "boundary": "render", "x": 600, "y": 480, "responsibility": "Start/stop (disabled by default), status, history, live event stream.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_stream" }] },
+   { "id": "ml", "label": "ML pipeline", "kind": "service", "boundary": "render", "x": 840, "y": 200, "responsibility": "Clean, detrend, fold, bin into global/local views, CNN prediction, BLS, attributions.", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/predict.py", "symbol": "Predictor" }, { "path": "backend/ml/preprocessing.py", "symbol": "make_views" }] },
+   { "id": "state", "label": "In-memory state", "kind": "store", "boundary": "render", "x": 840, "y": 360, "responsibility": "Predictor, dataset samples, recent predictions, training manager.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/state.py", "symbol": "AppState" }] },
+   { "id": "disk", "label": "Model + artifacts", "kind": "store", "boundary": "render", "x": 840, "y": 500, "responsibility": "Saved weights, metrics, plots, training history, dataset files.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_model.py", "symbol": "model_plot" }] }
+  ],
+  "edges": [
+   { "from": "nextServer", "to": "pages", "label": "HTML and JS", "relation": "direct", "evidence": "verified" },
+   { "from": "pages", "to": "apiClient", "label": "useApi / useAction", "relation": "direct", "evidence": "verified" },
+   { "from": "apiClient", "to": "middleware", "label": "HTTPS + WebSocket (NEXT_PUBLIC_API_BASE_URL)", "relation": "direct", "evidence": "verified" },
+   { "from": "middleware", "to": "predictApi", "label": "rate-limited POSTs", "relation": "direct", "evidence": "verified" },
+   { "from": "middleware", "to": "readApi", "label": "GETs", "relation": "direct", "evidence": "verified" },
+   { "from": "middleware", "to": "trainingApi", "label": "training calls, WS upgrade", "relation": "direct", "evidence": "verified" },
+   { "from": "predictApi", "to": "ml", "label": "Predictor.predict (≤ 2 at once)", "relation": "direct", "evidence": "verified" },
+   { "from": "predictApi", "to": "state", "label": "samples, record prediction", "relation": "direct", "evidence": "verified" },
+   { "from": "readApi", "to": "state", "label": "samples, model status", "relation": "direct", "evidence": "verified" },
+   { "from": "readApi", "to": "disk", "label": "metrics, plots", "relation": "direct", "evidence": "verified" },
+   { "from": "trainingApi", "to": "state", "label": "training manager events", "relation": "direct", "evidence": "verified" },
+   { "from": "ml", "to": "disk", "label": "load weights; training writes artifacts", "relation": "direct", "evidence": "verified" }
+  ]
+ },
+ "flows": [
+  { "id": "classify-sample", "title": "Classify a catalogued signal", "summary": "A visitor picks a Kepler signal from the dataset and gets a classification with explanations.", "steps": [
+   { "title": "Pick a sample", "node": "pages", "detail": "The Detection Studio lists dataset samples; the visitor picks one.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/pages/detect.tsx", "symbol": "DetectPage" }] },
+   { "title": "POST /api/predict", "node": "apiClient", "detail": "Single 120-second attempt (writes are not retried).", "request": "{ sample_id, explain: true, methods? }", "failure": "Timeout or network error becomes an ApiError with a readable message.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "request" }] },
+   { "title": "Rate limit and validate", "node": "middleware", "detail": "20 predictions per minute per IP (last X-Forwarded-For hop); PredictRequest requires exactly one of sample_id or flux.", "validation": "PredictRequest", "failure": "429 rate_limited with Retry-After: 30; 422 on invalid input.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }, { "path": "backend/api/schemas.py", "symbol": "PredictRequest" }] },
+   { "title": "Load the light curve", "node": "state", "detail": "Finds the sample and its cached light curve; uses the catalogue's period, epoch and duration.", "failure": "404 sample_not_found; 409 model_not_trained if no model is loaded.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict_sample" }] },
+   { "title": "Predict", "node": "ml", "detail": "Runs in a thread pool behind a 2-slot semaphore: preprocess into global and local views, run the CNN, add explanations.", "failure": "503 server_busy when both slots are taken; 422 cannot_process if preprocessing fails.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "_run" }, { "path": "backend/ml/predict.py", "symbol": "Predictor" }] },
+   { "title": "Show the result", "node": "pages", "detail": "Class probabilities, whether it agrees with the catalogue label, processing stages and attribution views. The prediction is also added to the recent list.", "response": "{ predicted_class, confidence, probabilities, processing, explanation, source, ... }", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/predict/prediction-result.tsx", "symbol": "PredictionResult" }] }
+  ]},
+  { "id": "upload", "title": "Upload a light curve", "summary": "A visitor uploads their own CSV, maps the columns and classifies it.", "steps": [
+   { "title": "Choose a file", "node": "pages", "detail": "UploadPanel sends the file for inspection first.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/predict/upload-panel.tsx", "symbol": "UploadPanel" }] },
+   { "title": "Inspect", "node": "predictApi", "detail": "Checks extension, content type, size and binary content, parses up to the row cap, and returns the numeric columns with a guess for time and flux.", "validation": "validate_upload_meta, parse_csv", "failure": "415 unsupported type, 413 too large, 400 empty or not text.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "inspect_upload" }, { "path": "backend/api/uploads.py", "symbol": "validate_upload_meta" }] },
+   { "title": "Predict the upload", "node": "ml", "detail": "Extracts the chosen columns; if no period is given, a BLS search estimates the ephemeris and warns when the signal is weak.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict_upload" }, { "path": "backend/ml/preprocessing.py", "symbol": "estimate_ephemeris" }] },
+   { "title": "Show the result", "node": "pages", "detail": "Same result view, marked as user-uploaded data of unverified origin.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/predict/prediction-result.tsx", "symbol": "PredictionResult" }] }
+  ]},
+  { "id": "training-monitor", "title": "Watch training", "summary": "The training page shows the last saved run and, when training is enabled, live progress over a WebSocket.", "steps": [
+   { "title": "Open the training page", "node": "pages", "detail": "Loads status and history over HTTP and opens the WebSocket.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/pages/training.tsx", "symbol": "TrainingPage" }] },
+   { "title": "Connect", "node": "trainingApi", "detail": "The server rejects browser origins outside the allow-list (code 1008), sends a snapshot with the last 500 events, then each event and a heartbeat every 15 s.", "auth": "Origin check only", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_stream" }] },
+   { "title": "Reconnect on drop", "node": "apiClient", "detail": "The hook reconnects with exponential backoff capped at 10 seconds.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/hooks/use-training-stream.ts", "symbol": "useTrainingStream" }] },
+   { "title": "Start training (local only)", "node": "trainingApi", "detail": "POST /api/training/start returns 202 when enabled; otherwise 403 training_disabled. Epochs above the cap give 422; a running job gives 409.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "start_training" }] }
+  ]},
+  { "id": "cold-start", "title": "Backend cold start", "summary": "The free backend sleeps when idle; the first visit waits for it to wake.", "steps": [
+   { "title": "First read times out", "node": "apiClient", "detail": "GET requests retry up to 3 times with a 30-second timeout each.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "READ_TIMEOUT_MS" }] },
+   { "title": "Backend starts", "node": "state", "detail": "The lifespan loads the model and dataset samples before serving requests.", "evidence": "verified", "sourceRefs": [{ "path": "backend/main.py", "symbol": "lifespan" }] },
+   { "title": "Page shows an error if it never wakes", "node": "pages", "detail": "After the retries the page shows the API error state.", "evidence": "inferred", "sourceRefs": [{ "path": "frontend/components/common/states.tsx" }] }
+  ]}
+ ],
+ "apis": [
+  { "id": "health", "kind": "http", "name": "health", "method": "GET", "path": "/api/health", "auth": "None", "request": "none", "response": "{ status, version, time, model_loaded, n_samples, training_enabled, max_train_epochs, training_state, dataset_error }", "evidence": "verified", "sourceRefs": [{ "path": "backend/main.py", "symbol": "health" }] },
+  { "id": "dataset-stats", "kind": "http", "name": "dataset_stats", "method": "GET", "path": "/api/dataset/stats", "auth": "None", "request": "none", "response": "Dataset counts and distributions", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_dataset.py", "symbol": "dataset_stats" }] },
+  { "id": "dataset-samples", "kind": "http", "name": "list_samples", "method": "GET", "path": "/api/dataset/samples", "auth": "None", "request": "Query filters and paging", "response": "Sample list", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_dataset.py", "symbol": "list_samples" }] },
+  { "id": "dataset-sample", "kind": "http", "name": "get_sample", "method": "GET", "path": "/api/dataset/samples/{sample_id}", "auth": "None", "request": "Path param sample_id", "response": "Sample with (decimated) light curve", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_dataset.py", "symbol": "get_sample" }] },
+  { "id": "model-status", "kind": "http", "name": "model_status", "method": "GET", "path": "/api/model/status", "auth": "None", "request": "none", "response": "Model loaded state and description", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_model.py", "symbol": "model_status" }] },
+  { "id": "model-metrics", "kind": "http", "name": "model_metrics", "method": "GET", "path": "/api/model/metrics", "auth": "None", "request": "none", "response": "Saved evaluation metrics", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_model.py", "symbol": "model_metrics" }] },
+  { "id": "model-plot", "kind": "http", "name": "model_plot", "method": "GET", "path": "/api/model/plots/{name}", "auth": "None", "request": "Path param name", "response": "Plot image", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_model.py", "symbol": "model_plot" }] },
+  { "id": "predict", "kind": "http", "name": "predict", "method": "POST", "path": "/api/predict", "auth": "None; 20/min per IP", "request": "PredictRequest { sample_id | flux (+ time), period?, t0?, duration_hours?, explain, methods? }", "validation": "Exactly one input; equal time/flux lengths; positive period and duration; inline points ≤ max_inline_points", "response": "Prediction object", "statusCodes": [{ "code": "404", "meaning": "sample_not_found" }, { "code": "409", "meaning": "model_not_trained" }, { "code": "413", "meaning": "too_many_points" }, { "code": "422", "meaning": "Invalid input or cannot_process" }, { "code": "429", "meaning": "rate_limited" }, { "code": "503", "meaning": "server_busy" }], "sideEffects": "Adds to recent predictions (memory)", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict" }], "flows": ["classify-sample"] },
+  { "id": "predict-inspect", "kind": "http", "name": "inspect_upload", "method": "POST", "path": "/api/predict/upload/inspect", "auth": "None; 20/min per IP", "request": "multipart file", "validation": "Extension, content type, size, binary check, row cap", "response": "{ filename, size_bytes, columns, guesses }", "statusCodes": [{ "code": "400", "meaning": "Empty, binary or unparseable" }, { "code": "413", "meaning": "file_too_large" }, { "code": "415", "meaning": "Unsupported type" }], "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "inspect_upload" }], "flows": ["upload"] },
+  { "id": "predict-upload", "kind": "http", "name": "predict_upload", "method": "POST", "path": "/api/predict/upload", "auth": "None; 20/min per IP", "request": "multipart file + time_column?, flux_column?, period?, t0?, duration_hours?, explain", "response": "Prediction object with upload mapping", "sideEffects": "Adds to recent predictions", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict_upload" }], "flows": ["upload"] },
+  { "id": "predict-batch", "kind": "http", "name": "predict_batch", "method": "POST", "path": "/api/predict/batch", "auth": "None; 20/min per IP", "request": "{ sample_ids: string[], explain }", "validation": "1 ≤ count ≤ max_batch_size", "response": "{ count, n_ok, results[] } with per-item errors", "statusCodes": [{ "code": "413", "meaning": "batch_too_large" }], "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "predict_batch" }] },
+  { "id": "recent", "kind": "http", "name": "recent_predictions", "method": "GET", "path": "/api/predictions/recent", "auth": "None", "request": "none", "response": "{ items: [...] } from memory", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "recent_predictions" }] },
+  { "id": "training-start", "kind": "http", "name": "start_training", "method": "POST", "path": "/api/training/start", "auth": "None — disabled unless EXOSCOPE_TRAINING_ENABLED", "request": "TrainingStartRequest { epochs, batch_size, learning_rate, dropout, augment }", "response": "{ started: true, status }", "statusCodes": [{ "code": "202", "meaning": "Started" }, { "code": "403", "meaning": "training_disabled" }, { "code": "409", "meaning": "training_already_running" }, { "code": "422", "meaning": "too_many_epochs / invalid" }], "sideEffects": "Background training that overwrites the model and artifacts", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "start_training" }], "flows": ["training-monitor"] },
+  { "id": "training-stop", "kind": "http", "name": "stop_training", "method": "POST", "path": "/api/training/stop", "auth": "None — disabled unless enabled", "request": "none", "response": "{ stopping: true, status }", "statusCodes": [{ "code": "403", "meaning": "training_disabled" }, { "code": "409", "meaning": "training_not_running" }], "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "stop_training" }] },
+  { "id": "training-status", "kind": "http", "name": "training_status", "method": "GET", "path": "/api/training/status", "auth": "None", "request": "none", "response": "Training snapshot", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_status" }] },
+  { "id": "training-history", "kind": "http", "name": "training_history", "method": "GET", "path": "/api/training/history", "auth": "None", "request": "none", "response": "{ last_completed, current }", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_history" }], "flows": ["training-monitor"] },
+  { "id": "training-ws", "kind": "websocket", "name": "training_stream", "path": "/ws/training", "auth": "Origin allow-list for browsers", "request": "WebSocket upgrade", "response": "snapshot, then training events and heartbeats (15 s)", "errors": "Close code 1008 for disallowed origins", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_stream" }], "flows": ["training-monitor"] }
+ ],
+ "storage": [
+  { "name": "In-memory state", "kind": "Process memory (single worker)", "summary": "Predictor, dataset samples, recent predictions and the training manager. Reset on every restart.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/state.py", "symbol": "AppState" }] },
+  { "name": "Model and artifacts", "kind": "Local disk", "summary": "Saved weights in backend/saved_models; metrics, plots and training history in backend/artifacts.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_history" }] },
+  { "name": "Sidebar preference", "kind": "localStorage", "summary": "The observatory sidebar's collapsed/open state, with an in-memory fallback when storage is blocked.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/shell/app-shell.tsx", "symbol": "AppShell" }] },
+  { "name": "Database", "kind": "None", "summary": "The project has no database.", "evidence": "not_applicable" }
+ ],
+ "modules": [
+  { "name": "API client", "kind": "frontend library", "responsibility": "One typed function per endpoint; timeouts, read retries, error normalisation.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "api" }] },
+  { "name": "useApi / useAction", "kind": "frontend hooks", "responsibility": "Loading, error and data state for reads and actions.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/hooks/use-api.ts", "symbol": "useApi" }] },
+  { "name": "Training stream hook", "kind": "frontend hook", "responsibility": "WebSocket connection with backoff and manual reconnect.", "evidence": "verified", "sourceRefs": [{ "path": "frontend/hooks/use-training-stream.ts", "symbol": "useTrainingStream" }] },
+  { "name": "Predictor", "kind": "backend class", "responsibility": "Preprocess, predict, explain; returns the full prediction object.", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/predict.py", "symbol": "Predictor" }] },
+  { "name": "Preprocessing", "kind": "backend module", "responsibility": "Clean, detrend, clip, fold, bin and normalise into global and local views; BLS ephemeris.", "evidence": "verified", "sourceRefs": [{ "path": "backend/ml/preprocessing.py", "symbol": "process_light_curve" }] },
+  { "name": "Uploads", "kind": "backend module", "responsibility": "Safe CSV parsing and column detection.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/uploads.py", "symbol": "parse_csv" }] },
+  { "name": "Training manager", "kind": "backend class", "responsibility": "Runs one training job in the background and publishes events to subscribers.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/training_manager.py", "symbol": "TrainingManager" }] },
+  { "name": "Settings", "kind": "backend module", "responsibility": "EXOSCOPE_* environment configuration with safe defaults.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "get_settings" }] }
+ ],
+ "state": [
+  { "name": "Page data", "kind": "useApi hook state", "scope": "One page", "persistence": "Memory", "evidence": "verified", "sourceRefs": [{ "path": "frontend/hooks/use-api.ts", "symbol": "useApi" }] },
+  { "name": "Training stream", "kind": "WebSocket hook state", "scope": "Training page", "persistence": "Memory", "evidence": "verified", "sourceRefs": [{ "path": "frontend/hooks/use-training-stream.ts", "symbol": "useTrainingStream" }] },
+  { "name": "Sidebar collapsed", "kind": "React state + localStorage", "scope": "Observatory shell", "persistence": "localStorage with memory fallback", "evidence": "verified", "sourceRefs": [{ "path": "frontend/components/shell/app-shell.tsx", "symbol": "AppShell" }] },
+  { "name": "Backend state", "kind": "Python module state", "scope": "Server process", "persistence": "Memory; artifacts on disk", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/state.py", "symbol": "AppState" }] }
+ ],
+ "controls": [
+  { "id": "auth", "category": "Auth", "title": "Authentication", "status": "not_applicable", "evidence": "not_applicable", "detail": "No accounts; the read and predict endpoints are intentionally public." },
+  { "id": "training-gate", "category": "Auth", "title": "Protecting model-changing endpoints", "status": "implemented", "evidence": "verified", "detail": "Start and stop refuse with 403 unless training is enabled; the default and the Render config both disable it.", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "_require_training_enabled" }, { "path": "render.yaml" }] },
+  { "id": "rate-limit", "category": "Abuse", "title": "Rate limiting", "status": "partially_implemented", "evidence": "verified", "detail": "POST /api/predict* is limited to 20/min per IP, but only in process memory (correct only with one worker) and GET endpoints are not limited.", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] },
+  { "id": "concurrency", "category": "Reliability", "title": "Overload protection", "status": "implemented", "evidence": "verified", "detail": "At most two predictions run at once; extra requests get 503.", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "_run" }] },
+  { "id": "validation", "category": "Input", "title": "Request validation", "status": "implemented", "evidence": "verified", "detail": "Pydantic models with bounds; point, batch and epoch caps from settings.", "sourceRefs": [{ "path": "backend/api/schemas.py", "symbol": "PredictRequest" }, { "path": "backend/api/schemas.py", "symbol": "TrainingStartRequest" }] },
+  { "id": "uploads", "category": "Uploads", "title": "Upload restrictions", "status": "implemented", "evidence": "verified", "detail": "Extension and content-type allow-lists, size cap (2 MB on Render), binary check, row cap; parsed as numbers only.", "sourceRefs": [{ "path": "backend/api/uploads.py", "symbol": "validate_upload_meta" }, { "path": "backend/api/uploads.py", "symbol": "parse_csv" }] },
+  { "id": "cors", "category": "Headers", "title": "Cross-origin access", "status": "partially_implemented", "evidence": "verified", "detail": "Allow-list plus a regex for Vercel previews, credentials off, but the regex also matches other people's Vercel projects whose names start with exoscope-ai. Finding — needs review.", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "Settings" }, { "path": "backend/main.py" }] },
+  { "id": "ws-origin", "category": "Auth", "title": "WebSocket origin check", "status": "partially_implemented", "evidence": "verified", "detail": "Browsers from other origins are refused, but requests with no Origin header (scripts) are accepted by design and the check reuses the broad preview regex.", "sourceRefs": [{ "path": "backend/api/routes_training.py", "symbol": "training_stream" }] },
+  { "id": "headers", "category": "Headers", "title": "Frontend security headers", "status": "not_implemented", "evidence": "verified", "detail": "frontend/next.config.ts sets no CSP, X-Frame-Options or other security headers.", "sourceRefs": [{ "path": "frontend/next.config.ts" }] },
+  { "id": "error-handling", "category": "Reliability", "title": "Consistent errors", "status": "implemented", "evidence": "verified", "detail": "Every error is JSON { error: { code, message, details } }; unexpected exceptions become a 500 that still carries CORS headers.", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "error_body" }] },
+  { "id": "timeouts", "category": "Reliability", "title": "Timeouts and retries", "status": "implemented", "evidence": "verified", "detail": "Client: 30 s reads with 3 attempts, 120 s writes with none; WebSocket reconnect with backoff.", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "request" }, { "path": "frontend/hooks/use-training-stream.ts", "symbol": "useTrainingStream" }] },
+  { "id": "idempotency", "category": "Consistency", "title": "Duplicate submissions", "status": "implemented", "evidence": "inferred", "detail": "Predictions have no side effects beyond the recent list, and writes are not retried by the client.", "sourceRefs": [{ "path": "frontend/lib/api.ts", "symbol": "request" }] },
+  { "id": "race-training", "category": "Concurrency", "title": "Concurrent training jobs", "status": "implemented", "evidence": "verified", "detail": "Starting while a job runs returns 409.", "sourceRefs": [{ "path": "backend/api/training_manager.py", "symbol": "TrainingAlreadyRunning" }] },
+  { "id": "loading-states", "category": "UX resilience", "title": "Loading and error states", "status": "implemented", "evidence": "verified", "detail": "Observatory loading.tsx and error.tsx; shared state components for empty and error views.", "sourceRefs": [{ "path": "frontend/app/observatory/loading.tsx", "symbol": "ObservatoryLoading" }, { "path": "frontend/app/observatory/error.tsx", "symbol": "ObservatoryError" }] },
+  { "id": "offline", "category": "Reliability", "title": "Offline handling", "status": "not_implemented", "evidence": "not_found", "detail": "No service worker; network errors show a message naming the backend URL." },
+  { "id": "xss", "category": "Input", "title": "Unsafe HTML rendering", "status": "implemented", "evidence": "inferred", "detail": "Uploaded file names and results render through JSX; no dangerouslySetInnerHTML found in app code.", "sourceRefs": [{ "path": "frontend/components/predict/prediction-result.tsx", "symbol": "PredictionResult" }] },
+  { "id": "webhooks", "category": "Integrations", "title": "Webhook verification", "status": "not_applicable", "evidence": "not_applicable", "detail": "The project receives no webhooks." },
+  { "id": "logging", "category": "Logging", "title": "Logging", "status": "partially_implemented", "evidence": "verified", "detail": "Unhandled errors are logged with method and path; there is no request log or monitoring beyond Render's logs.", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] },
+  { "id": "ci", "category": "Process", "title": "Continuous integration", "status": "not_implemented", "evidence": "not_found", "detail": "No CI workflow; tests run locally." }
+ ],
+ "findings": {
+  "existing": [
+   { "title": "The public backend can't be made to retrain", "detail": "Training endpoints are off by default and off on Render.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "Settings" }] },
+   { "title": "Free-tier friendly", "detail": "Concurrency cap, upload caps and read retries keep a 512 MB sleeping instance usable.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/routes_predict.py", "symbol": "_run" }] }
+  ],
+  "limitations": [
+   { "title": "State resets on restart", "detail": "Recent predictions and live training state live in memory.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/state.py", "symbol": "AppState" }] },
+   { "title": "Rate limit is per process", "detail": "Correct only while Render runs one worker.", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] }
+  ],
+  "risks": [
+   { "title": "Finding — needs review: broad preview-origin regex", "detail": "exoscope-ai[a-z0-9-]*.vercel.app also matches projects anyone can create. Impact is low (no credentials, training off).", "evidence": "verified", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "Settings" }] },
+   { "title": "Finding — needs review: Render's X-Forwarded-For", "detail": "The limiter uses the last hop; what Render puts there was not verified.", "evidence": "inferred", "sourceRefs": [{ "path": "backend/api/errors.py", "symbol": "install_error_handlers" }] }
+  ],
+  "improvements": [
+   { "title": "Add frontend security headers", "detail": "A CSP with connect-src limited to the API origin, plus X-Frame-Options and nosniff, in frontend/next.config.ts.", "evidence": "inferred", "sourceRefs": [{ "path": "frontend/next.config.ts" }] },
+   { "title": "Tighten the preview regex", "detail": "Match only this project's preview URLs (project and team slug) rather than any name starting with exoscope-ai.", "evidence": "inferred", "sourceRefs": [{ "path": "backend/api/settings.py", "symbol": "Settings" }] }
+  ]
+ },
+ "coverage": {
+  "inspected": ["backend/main.py, backend/api/* (routers, schemas, settings, errors, uploads, training routes)", "backend/ml/predict.py and preprocessing function names", "frontend/lib/api.ts, frontend/hooks/*", "frontend/app routes and next.config.ts", "render.yaml"],
+  "notInspected": ["data/ contents", "Model architecture beyond build_model's name", "Explainability internals", "Landing page components beyond names", "docs/ and DECISIONS.md (used only to cross-check)", "Live Render behaviour"]
+ }
+}

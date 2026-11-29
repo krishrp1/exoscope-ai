@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "dev-view:generate": "node scripts/dev-view/generate.mjs",
+    "dev-view:check": "node scripts/dev-view/check.mjs",
+    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

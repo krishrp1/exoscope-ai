@@ -1,0 +1,1392 @@
+{
+ "sentinel": "__DEV_VIEW_DATA__",
+ "project": "ExoScope AI",
+ "commit": "3247973",
+ "generatedAt": "2026-11-29",
+ "dependencies": [
+  {
+   "name": "@base-ui/react",
+   "declared": "^1.9.0",
+   "version": "1.9.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "class-variance-authority",
+   "declared": "^0.7.1",
+   "version": "0.7.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "clsx",
+   "declared": "^2.1.1",
+   "version": "2.1.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "lucide-react",
+   "declared": "^1.73.0",
+   "version": "1.73.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "motion",
+   "declared": "^14.14.0",
+   "version": "14.14.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "next",
+   "declared": "16.4.6",
+   "version": "16.4.6",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "plotly.js-dist-min",
+   "declared": "^4.3.0",
+   "version": "4.3.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react",
+   "declared": "19.3.0",
+   "version": "19.3.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "react-dom",
+   "declared": "19.3.0",
+   "version": "19.3.0",
+   "dev": false,
+   "imported": false
+  },
+  {
+   "name": "react-plotly.js",
+   "declared": "^4.1.0",
+   "version": "4.1.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "recharts",
+   "declared": "^3.10.1",
+   "version": "3.10.1",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tailwind-merge",
+   "declared": "^3.7.0",
+   "version": "3.7.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "tw-animate-css",
+   "declared": "^1.4.0",
+   "version": "1.4.0",
+   "dev": false,
+   "imported": true
+  },
+  {
+   "name": "@axe-core/playwright",
+   "declared": "^4.14.0",
+   "version": "4.14.0",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@tailwindcss/turbopack",
+   "declared": "4.3.3",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "@testing-library/jest-dom",
+   "declared": "^7.0.1",
+   "version": "7.0.1",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@testing-library/react",
+   "declared": "^16.3.3",
+   "version": "16.3.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/node",
+   "declared": "^24.19.2",
+   "version": "24.19.2",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/plotly.js-dist-min",
+   "declared": "^2.3.4",
+   "version": "2.3.4",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react",
+   "declared": "^19",
+   "version": "19.3.0",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react-dom",
+   "declared": "^19",
+   "version": "19.3.0",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "@types/react-plotly.js",
+   "declared": "^2.6.4",
+   "version": "2.6.4",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "eslint",
+   "declared": "^9",
+   "version": "9.39.5",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "eslint-config-next",
+   "declared": "16.4.6",
+   "version": "16.4.6",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "jsdom",
+   "declared": "^31.0.1",
+   "version": "31.0.1",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "shadcn",
+   "declared": "^4.23.0",
+   "version": "4.23.0",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "tailwindcss",
+   "declared": "4.3.3",
+   "version": "4.3.3",
+   "dev": true,
+   "imported": true
+  },
+  {
+   "name": "typescript",
+   "declared": "^5",
+   "version": "5.9.3",
+   "dev": true,
+   "imported": false
+  },
+  {
+   "name": "vitest",
+   "declared": "^5.1.0",
+   "version": "5.1.0",
+   "dev": true,
+   "imported": true
+  }
+ ],
+ "pythonDependencies": [
+  {
+   "name": "fastapi",
+   "declared": ">=0.115,<1",
+   "module": "fastapi",
+   "imported": true
+  },
+  {
+   "name": "uvicorn",
+   "declared": ">=0.30,<1",
+   "module": "uvicorn",
+   "imported": false
+  },
+  {
+   "name": "pydantic",
+   "declared": ">=2.7,<3",
+   "module": "pydantic",
+   "imported": true
+  },
+  {
+   "name": "pydantic-settings",
+   "declared": ">=2.3,<3",
+   "module": "pydantic_settings",
+   "imported": true
+  },
+  {
+   "name": "python-multipart",
+   "declared": ">=0.0.9",
+   "module": "multipart",
+   "imported": false
+  },
+  {
+   "name": "tensorflow-cpu",
+   "declared": ">=2.16,<2.22",
+   "module": "tensorflow",
+   "imported": true
+  },
+  {
+   "name": "numpy",
+   "declared": ">=1.26,<3",
+   "module": "numpy",
+   "imported": true
+  },
+  {
+   "name": "pandas",
+   "declared": ">=2.2,<3",
+   "module": "pandas",
+   "imported": true
+  },
+  {
+   "name": "scipy",
+   "declared": ">=1.13,<2",
+   "module": "scipy",
+   "imported": true
+  },
+  {
+   "name": "scikit-learn",
+   "declared": ">=1.5,<2",
+   "module": "sklearn",
+   "imported": true
+  },
+  {
+   "name": "matplotlib",
+   "declared": ">=3.9,<4",
+   "module": "matplotlib",
+   "imported": true
+  },
+  {
+   "name": "astropy",
+   "declared": ">=6.1",
+   "module": "astropy",
+   "imported": true
+  },
+  {
+   "name": "kagglehub",
+   "declared": ">=0.3",
+   "module": "kagglehub",
+   "imported": true
+  }
+ ],
+ "routes": [
+  {
+   "path": "/",
+   "kind": "layout",
+   "file": "frontend/app/layout.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "not-found",
+   "file": "frontend/app/not-found.tsx"
+  },
+  {
+   "path": "/",
+   "kind": "page",
+   "file": "frontend/app/page.tsx"
+  },
+  {
+   "path": "/observatory",
+   "kind": "error",
+   "file": "frontend/app/observatory/error.tsx"
+  },
+  {
+   "path": "/observatory",
+   "kind": "layout",
+   "file": "frontend/app/observatory/layout.tsx"
+  },
+  {
+   "path": "/observatory",
+   "kind": "loading",
+   "file": "frontend/app/observatory/loading.tsx"
+  },
+  {
+   "path": "/observatory",
+   "kind": "page",
+   "file": "frontend/app/observatory/page.tsx"
+  },
+  {
+   "path": "/observatory",
+   "kind": "template",
+   "file": "frontend/app/observatory/template.tsx"
+  },
+  {
+   "path": "/observatory/about",
+   "kind": "page",
+   "file": "frontend/app/observatory/about/page.tsx"
+  },
+  {
+   "path": "/observatory/compare",
+   "kind": "page",
+   "file": "frontend/app/observatory/compare/page.tsx"
+  },
+  {
+   "path": "/observatory/dataset",
+   "kind": "page",
+   "file": "frontend/app/observatory/dataset/page.tsx"
+  },
+  {
+   "path": "/observatory/detect",
+   "kind": "page",
+   "file": "frontend/app/observatory/detect/page.tsx"
+  },
+  {
+   "path": "/observatory/light-curves",
+   "kind": "page",
+   "file": "frontend/app/observatory/light-curves/page.tsx"
+  },
+  {
+   "path": "/observatory/performance",
+   "kind": "page",
+   "file": "frontend/app/observatory/performance/page.tsx"
+  },
+  {
+   "path": "/observatory/training",
+   "kind": "page",
+   "file": "frontend/app/observatory/training/page.tsx"
+  }
+ ],
+ "serverActions": [],
+ "httpRoutes": [
+  {
+   "method": "GET",
+   "path": "/api/dataset/samples",
+   "handler": "list_samples",
+   "file": "backend/api/routes_dataset.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dataset/samples/{sample_id}",
+   "handler": "get_sample",
+   "file": "backend/api/routes_dataset.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/dataset/stats",
+   "handler": "dataset_stats",
+   "file": "backend/api/routes_dataset.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "handler": "health",
+   "file": "backend/main.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/model/metrics",
+   "handler": "model_metrics",
+   "file": "backend/api/routes_model.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/model/plots/{name}",
+   "handler": "model_plot",
+   "file": "backend/api/routes_model.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/model/status",
+   "handler": "model_status",
+   "file": "backend/api/routes_model.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/predict",
+   "handler": "predict",
+   "file": "backend/api/routes_predict.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/predict/batch",
+   "handler": "predict_batch",
+   "file": "backend/api/routes_predict.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/predict/upload",
+   "handler": "predict_upload",
+   "file": "backend/api/routes_predict.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/predict/upload/inspect",
+   "handler": "inspect_upload",
+   "file": "backend/api/routes_predict.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/predictions/recent",
+   "handler": "recent_predictions",
+   "file": "backend/api/routes_predict.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/training/history",
+   "handler": "training_history",
+   "file": "backend/api/routes_training.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/training/start",
+   "handler": "start_training",
+   "file": "backend/api/routes_training.py"
+  },
+  {
+   "method": "GET",
+   "path": "/api/training/status",
+   "handler": "training_status",
+   "file": "backend/api/routes_training.py"
+  },
+  {
+   "method": "POST",
+   "path": "/api/training/stop",
+   "handler": "stop_training",
+   "file": "backend/api/routes_training.py"
+  },
+  {
+   "method": "WS",
+   "path": "/ws/training",
+   "handler": "training_stream",
+   "file": "backend/api/routes_training.py"
+  }
+ ],
+ "importGraph": {
+  "nodes": [
+   "frontend/app/layout.tsx",
+   "frontend/app/not-found.tsx",
+   "frontend/app/observatory/about/page.tsx",
+   "frontend/app/observatory/compare/page.tsx",
+   "frontend/app/observatory/dataset/page.tsx",
+   "frontend/app/observatory/detect/page.tsx",
+   "frontend/app/observatory/error.tsx",
+   "frontend/app/observatory/layout.tsx",
+   "frontend/app/observatory/light-curves/page.tsx",
+   "frontend/app/observatory/loading.tsx",
+   "frontend/app/observatory/page.tsx",
+   "frontend/app/observatory/performance/page.tsx",
+   "frontend/app/observatory/template.tsx",
+   "frontend/app/observatory/training/page.tsx",
+   "frontend/app/page.tsx",
+   "frontend/components/charts/class-bars.tsx",
+   "frontend/components/charts/history-charts.tsx",
+   "frontend/components/charts/lightcurve-plot.tsx",
+   "frontend/components/charts/plot-inner.tsx",
+   "frontend/components/charts/plot.tsx",
+   "frontend/components/charts/sparkline.tsx",
+   "frontend/components/charts/views-plot.tsx",
+   "frontend/components/common/badges.tsx",
+   "frontend/components/common/page-header.tsx",
+   "frontend/components/common/panel.tsx",
+   "frontend/components/common/sample-picker.tsx",
+   "frontend/components/common/starfield.tsx",
+   "frontend/components/common/states.tsx",
+   "frontend/components/common/toggle.tsx",
+   "frontend/components/effects.tsx",
+   "frontend/components/kokonutui/action-search-bar.tsx",
+   "frontend/components/kokonutui/file-upload.tsx",
+   "frontend/components/kokonutui/hold-button.tsx",
+   "frontend/components/landing/cnn-explorer.tsx",
+   "frontend/components/landing/hero-transit.tsx",
+   "frontend/components/landing/live-facts.tsx",
+   "frontend/components/landing/model-facts.tsx",
+   "frontend/components/landing/observatory-hero.tsx",
+   "frontend/components/landing/observatory-scene.tsx",
+   "frontend/components/landing/pipeline-stages.tsx",
+   "frontend/components/landing/real-light-curve.tsx",
+   "frontend/components/landing/signal-comparison.tsx",
+   "frontend/components/pages/about.tsx",
+   "frontend/components/pages/compare.tsx",
+   "frontend/components/pages/dataset.tsx",
+   "frontend/components/pages/detect.tsx",
+   "frontend/components/pages/light-curves.tsx",
+   "frontend/components/pages/overview.tsx",
+   "frontend/components/pages/performance.tsx",
+   "frontend/components/pages/training.tsx",
+   "frontend/components/predict/prediction-result.tsx",
+   "frontend/components/predict/stages.tsx",
+   "frontend/components/predict/upload-panel.tsx",
+   "frontend/components/shell/app-shell.tsx",
+   "frontend/components/shell/command-palette.tsx",
+   "frontend/components/ui/button.tsx",
+   "frontend/components/ui/input.tsx",
+   "frontend/components/ui/sheet.tsx",
+   "frontend/components/ui/skeleton.tsx",
+   "frontend/hooks/use-api.ts",
+   "frontend/hooks/use-training-stream.ts",
+   "frontend/lib/api.ts",
+   "frontend/lib/csv.ts",
+   "frontend/lib/format.ts",
+   "frontend/lib/nav.ts",
+   "frontend/lib/utils.ts",
+   "frontend/next-env.d.ts",
+   "frontend/types/api.ts"
+  ],
+  "edges": [
+   [
+    "frontend/app/layout.tsx",
+    "frontend/components/effects.tsx"
+   ],
+   [
+    "frontend/app/not-found.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/app/observatory/about/page.tsx",
+    "frontend/components/pages/about.tsx"
+   ],
+   [
+    "frontend/app/observatory/compare/page.tsx",
+    "frontend/components/pages/compare.tsx"
+   ],
+   [
+    "frontend/app/observatory/dataset/page.tsx",
+    "frontend/components/pages/dataset.tsx"
+   ],
+   [
+    "frontend/app/observatory/detect/page.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/app/observatory/detect/page.tsx",
+    "frontend/components/pages/detect.tsx"
+   ],
+   [
+    "frontend/app/observatory/error.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/app/observatory/layout.tsx",
+    "frontend/components/shell/app-shell.tsx"
+   ],
+   [
+    "frontend/app/observatory/light-curves/page.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/app/observatory/light-curves/page.tsx",
+    "frontend/components/pages/light-curves.tsx"
+   ],
+   [
+    "frontend/app/observatory/loading.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/app/observatory/page.tsx",
+    "frontend/components/pages/overview.tsx"
+   ],
+   [
+    "frontend/app/observatory/performance/page.tsx",
+    "frontend/components/pages/performance.tsx"
+   ],
+   [
+    "frontend/app/observatory/training/page.tsx",
+    "frontend/components/pages/training.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/common/starfield.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/cnn-explorer.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/hero-transit.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/live-facts.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/model-facts.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/observatory-hero.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/pipeline-stages.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/real-light-curve.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/landing/signal-comparison.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/app/page.tsx",
+    "frontend/lib/nav.ts"
+   ],
+   [
+    "frontend/components/charts/history-charts.tsx",
+    "frontend/components/charts/class-bars.tsx"
+   ],
+   [
+    "frontend/components/charts/history-charts.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/charts/lightcurve-plot.tsx",
+    "frontend/components/charts/plot.tsx"
+   ],
+   [
+    "frontend/components/charts/lightcurve-plot.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/charts/plot.tsx",
+    "frontend/components/ui/skeleton.tsx"
+   ],
+   [
+    "frontend/components/charts/plot.tsx",
+    "frontend/components/charts/plot-inner.tsx"
+   ],
+   [
+    "frontend/components/charts/sparkline.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/charts/views-plot.tsx",
+    "frontend/components/charts/plot.tsx"
+   ],
+   [
+    "frontend/components/charts/views-plot.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/common/badges.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/common/badges.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/common/panel.tsx",
+    "frontend/components/effects.tsx"
+   ],
+   [
+    "frontend/components/common/panel.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/components/ui/input.tsx"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/common/sample-picker.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/common/states.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/common/states.tsx",
+    "frontend/components/ui/skeleton.tsx"
+   ],
+   [
+    "frontend/components/common/states.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/common/toggle.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/kokonutui/action-search-bar.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/kokonutui/file-upload.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/kokonutui/hold-button.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/landing/cnn-explorer.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/landing/cnn-explorer.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/landing/cnn-explorer.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/landing/cnn-explorer.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/landing/cnn-explorer.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/landing/hero-transit.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/landing/live-facts.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/landing/live-facts.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/landing/live-facts.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/landing/live-facts.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/landing/model-facts.tsx",
+    "frontend/components/effects.tsx"
+   ],
+   [
+    "frontend/components/landing/model-facts.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/landing/model-facts.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/landing/model-facts.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/landing/observatory-hero.tsx",
+    "frontend/components/landing/observatory-scene.tsx"
+   ],
+   [
+    "frontend/components/landing/pipeline-stages.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/landing/pipeline-stages.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/landing/real-light-curve.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/landing/real-light-curve.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/landing/real-light-curve.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/landing/signal-comparison.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/landing/signal-comparison.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/about.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/sample-picker.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/common/toggle.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/charts/views-plot.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/predict/prediction-result.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/compare.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/common/sample-picker.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/charts/class-bars.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/charts/views-plot.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/components/ui/input.tsx"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/lib/csv.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/pages/dataset.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/sample-picker.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/common/toggle.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/charts/views-plot.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/predict/prediction-result.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/predict/stages.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/predict/upload-panel.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/detect.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/sample-picker.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/common/toggle.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/charts/lightcurve-plot.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/charts/views-plot.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/light-curves.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/charts/class-bars.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/charts/sparkline.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/overview.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/charts/class-bars.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/charts/history-charts.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/charts/plot.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/performance.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/common/page-header.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/common/states.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/charts/history-charts.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/kokonutui/hold-button.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/components/ui/input.tsx"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/hooks/use-training-stream.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/pages/training.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/components/common/badges.tsx"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/components/common/panel.tsx"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/components/common/toggle.tsx"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/components/charts/views-plot.tsx"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/components/predict/stages.tsx"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/predict/prediction-result.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/predict/stages.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/predict/stages.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/components/common/sample-picker.tsx"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/components/kokonutui/file-upload.tsx"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/components/ui/input.tsx"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/lib/format.ts"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/predict/upload-panel.tsx",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/components/common/starfield.tsx"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/components/shell/command-palette.tsx"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/components/ui/sheet.tsx"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/lib/nav.ts"
+   ],
+   [
+    "frontend/components/shell/app-shell.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/shell/command-palette.tsx",
+    "frontend/components/kokonutui/action-search-bar.tsx"
+   ],
+   [
+    "frontend/components/shell/command-palette.tsx",
+    "frontend/hooks/use-api.ts"
+   ],
+   [
+    "frontend/components/shell/command-palette.tsx",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/components/shell/command-palette.tsx",
+    "frontend/lib/nav.ts"
+   ],
+   [
+    "frontend/components/ui/button.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/ui/input.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/ui/sheet.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/components/ui/sheet.tsx",
+    "frontend/components/ui/button.tsx"
+   ],
+   [
+    "frontend/components/ui/skeleton.tsx",
+    "frontend/lib/utils.ts"
+   ],
+   [
+    "frontend/hooks/use-api.ts",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/hooks/use-training-stream.ts",
+    "frontend/lib/api.ts"
+   ],
+   [
+    "frontend/hooks/use-training-stream.ts",
+    "frontend/types/api.ts"
+   ],
+   [
+    "frontend/lib/api.ts",
+    "frontend/types/api.ts"
+   ]
+  ]
+ },
+ "database": null
+}

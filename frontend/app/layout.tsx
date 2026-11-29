@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Effects } from "@/components/effects";
 
 import "./globals.css";
+import { DevViewMount } from "@/dev-view/mount";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Effects />
         <div className="relative z-10 flex min-h-screen flex-col">{children}</div>
+        <DevViewMount />
       </body>
     </html>
   );

@@ -1,0 +1,154 @@
+/* Global stylesheet (classes prefixed dv-) because this app's next.config sends every
+   *.css file through the Tailwind loader as global CSS, which disables CSS Modules. */
+/* Developer View toggle. The only Developer View styles that load with the page;
+   the panel's styles arrive with the lazily loaded panel. */
+.dv-toggle {
+  --dv-bg: #0f1012;
+  --dv-border: #2e2f35;
+  --dv-text: #ededf0;
+  --dv-accent: #e6e8ec;
+  --dv-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The one stacking value this feature adds; the dialog itself uses the top layer. */
+  --dv-z-toggle: 2147483000;
+}
+
+.dv-toggle {
+  position: fixed;
+  bottom: var(--dv-toggle-bottom, 16px);
+  z-index: var(--dv-z-toggle);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--dv-border);
+  border-radius: 999px;
+  background: var(--dv-bg);
+  color: var(--dv-text);
+  font: 600 13px/1 var(--dv-font);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 60%);
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+.dv-toggleLeft {
+  left: var(--dv-toggle-side, 16px);
+}
+.dv-toggleRight {
+  right: var(--dv-toggle-side, 16px);
+}
+.dv-toggle:hover {
+  border-color: var(--dv-accent);
+}
+.dv-toggle:active {
+  transform: translateY(1px);
+}
+.dv-toggle:focus-visible {
+  outline: 2px solid var(--dv-accent);
+  outline-offset: 3px;
+}
+.dv-toggleIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--dv-accent);
+}
+@media (max-width: 640px) {
+  .dv-toggle {
+    bottom: var(--dv-toggle-bottom-mobile, 16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-toggle {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- header button
+   Sits in the app's own header and is meant to be the first thing you notice:
+   a filled pill in the project's accent with a soft glow that pulses a few times
+   on load (a steady glow with reduced motion). Colours come from dev-view/config.json. */
+
+.dv-headerButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--dv-btn-bg);
+  color: var(--dv-btn-fg);
+  font: 650 13px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--dv-btn-bg) 35%, transparent),
+    0 6px 20px -6px color-mix(in srgb, var(--dv-btn-bg) 70%, transparent);
+  animation: dvGlow 1.6s ease-in-out 4;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.dark .dv-headerButton {
+  background: var(--dv-btn-bg-dark, var(--dv-btn-bg));
+  color: var(--dv-btn-fg-dark, var(--dv-btn-fg));
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--dv-btn-bg-dark, var(--dv-btn-bg)) 35%, transparent),
+    0 6px 20px -6px color-mix(in srgb, var(--dv-btn-bg-dark, var(--dv-btn-bg)) 70%, transparent);
+}
+.dv-headerButton:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.dv-headerButton:active {
+  transform: translateY(0);
+}
+.dv-headerButton:focus-visible {
+  outline: 2px solid var(--dv-btn-bg);
+  outline-offset: 3px;
+}
+.dv-headerIcon {
+  width: 16px;
+  height: 16px;
+}
+.dv-kbd {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--dv-btn-fg) 14%, transparent);
+  font: 600 11px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (max-width: 1100px) {
+  .dv-kbd {
+    display: none;
+  }
+}
+/* Phones: icon only (44px target), so the app's logo and menu keep their room. */
+@media (max-width: 640px) {
+  .dv-headerButton {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .dv-labelLong {
+    display: none;
+  }
+  .dv-headerIcon {
+    width: 18px;
+    height: 18px;
+  }
+}
+@keyframes dvGlow {
+  50% {
+    box-shadow:
+      0 0 0 7px color-mix(in srgb, var(--dv-btn-bg) 22%, transparent),
+      0 6px 26px -4px color-mix(in srgb, var(--dv-btn-bg) 85%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dv-headerButton {
+    animation: none;
+    transition: none;
+  }
+}

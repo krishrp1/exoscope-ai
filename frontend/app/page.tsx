@@ -13,6 +13,7 @@ import { RealLightCurve } from "@/components/landing/real-light-curve";
 import { SignalComparison } from "@/components/landing/signal-comparison";
 import { buttonVariants } from "@/components/ui/button";
 import { NAV_ITEMS } from "@/lib/nav";
+import { DevViewButton } from "@/dev-view/header-button";
 
 function Section({ id, eyebrow, title, intro, children }: {
   id: string; eyebrow: string; title: string; intro?: React.ReactNode; children: React.ReactNode;
@@ -53,7 +54,10 @@ export default function LandingPage() {
             <Link href="#cnn" className="hover:text-foreground">The model</Link>
             <Link href="#dataset" className="hover:text-foreground">Dataset</Link>
           </nav>
-          <Link href="/observatory" className={buttonVariants({ size: "sm" })}><span>Open<span className="max-[380px]:sr-only">&nbsp;observatory</span></span></Link>
+          <div className="flex items-center gap-3">
+            <DevViewButton />
+            <Link href="/observatory" className={buttonVariants({ size: "sm" })}><span>Open<span className="max-[380px]:sr-only">&nbsp;observatory</span></span></Link>
+          </div>
         </div>
       </header>
 

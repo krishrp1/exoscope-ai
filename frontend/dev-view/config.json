@@ -1,0 +1,36 @@
+{
+ "project": "ExoScope AI",
+ "repoRoot": "..",
+ "srcDirs": [
+  "app",
+  "components",
+  "hooks",
+  "lib",
+  "types"
+ ],
+ "appDir": "app",
+ "python": {
+  "srcDir": "backend",
+  "requirements": "backend/requirements.txt",
+  "moduleNames": {
+   "uvicorn": "uvicorn",
+   "pydantic-settings": "pydantic_settings",
+   "python-multipart": "multipart",
+   "tensorflow-cpu": "tensorflow",
+   "scikit-learn": "sklearn"
+  }
+ },
+ "accent": "#e6e8ec",
+ "toggle": {
+  "side": "right",
+  "offset": 16,
+  "bottom": 16,
+  "mobileBottom": 16
+ },
+ "button": {
+  "bg": "#e6e8ec",
+  "fg": "#0b0c0f",
+  "darkBg": "#e6e8ec",
+  "darkFg": "#0b0c0f"
+ }
+}
