@@ -24,21 +24,9 @@ import styles from "./panel-styles";
 const EVIDENCE: Evidence[] = ["verified", "inferred", "not_found", "not_applicable"];
 const STATUSES: Status[] = ["implemented", "partially_implemented", "not_implemented", "not_applicable"];
 
-function countEvidence(value: unknown, counts: Record<Evidence, number>) {
-  if (Array.isArray(value)) value.forEach((v) => countEvidence(v, counts));
-  else if (value && typeof value === "object") {
-    for (const [k, v] of Object.entries(value)) {
-      if (k === "evidence" && typeof v === "string" && v in counts) counts[v as Evidence]++;
-      else countEvidence(v, counts);
-    }
-  }
-  return counts;
-}
-
 // ---------------------------------------------------------------- Overview
 
 export function OverviewTab({ data, generated }: { data: Architecture; generated: Generated }) {
-  const counts = useMemo(() => countEvidence(data, { verified: 0, inferred: 0, not_found: 0, not_applicable: 0 }), [data]);
   const versions = useMemo(
     () => new Map([...generated.dependencies, ...generated.pythonDependencies].map((d) => [d.name, "version" in d ? d.version ?? d.declared : d.declared])),
     [generated],
@@ -46,20 +34,6 @@ export function OverviewTab({ data, generated }: { data: Architecture; generated
   return (
     <div className={styles.stack}>
       <p className={styles.lead}>{data.project.summary}</p>
-      <dl className={styles.stats}>
-        <div>
-          <dt>Generated from</dt>
-          <dd>
-            <code>{generated.commit}</code> · {generated.generatedAt}
-          </dd>
-        </div>
-        {EVIDENCE.map((e) => (
-          <div key={e}>
-            <dt>{EVIDENCE_LABEL[e]}</dt>
-            <dd>{counts[e]}</dd>
-          </div>
-        ))}
-      </dl>
       <div className={styles.grid2}>
         <Section title="Architectural pattern">
           <p>{data.project.pattern.text}</p>

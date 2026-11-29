@@ -92,7 +92,7 @@ Generated data: 42 packages, 15 route files, 0 Server Actions, 17 backend routes
 
 ## Features delivered
 
-- **Tier 1 (complete):** Overview & Stack (summary, stack with lockfile versions, folder map, entry points, decisions, coverage, evidence counts, generation commit); HLD diagram with clickable nodes, highlighted neighbours, details panel, trust boundaries, direct vs inferred line styles and a text/list alternative (default on phones); Flows with previous/next, active step, the active component highlighted in the diagram, sanitized shapes, validation/auth/state/failure per step; Edge cases & Security table with status and evidence filters, plus the four findings lists.
+- **Tier 1 (complete):** Overview & Stack (summary, stack with lockfile versions, folder map, entry points, decisions, coverage; the generation commit is in the header); HLD diagram with clickable nodes, highlighted neighbours, details panel, trust boundaries, direct vs inferred line styles and a text/list alternative (default on phones); Flows with previous/next, active step, the active component highlighted in the diagram, sanitized shapes, validation/auth/state/failure per step; Edge cases & Security table with status and evidence filters, plus the four findings lists.
 - **Tier 2 (complete):** Storage explorer (no database: shown as not applicable); API/service explorer with search, kind filter, status codes defined in code and links to flows; copy buttons and copyable source references throughout.
 - **Tier 3 (partial):** dependency graph as a searchable module explorer (imports / imported by) generated from the import graph — no visual graph; state explorer — done; pan/zoom — not built (diagrams scale with the viewport).
 
