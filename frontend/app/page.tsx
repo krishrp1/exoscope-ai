@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 import { Starfield } from "@/components/common/starfield";
@@ -26,6 +27,15 @@ function Section({ id, eyebrow, title, intro, children }: {
   );
 }
 
+/** The questions a careful reader asks first; every answer is about what this project is and is not. */
+const FAQ = [
+  { q: "Is a high score a discovery?", a: "No. A score says how planet-like a signal looks to this model. Confirming a planet takes follow-up observation and vetting by astronomers." },
+  { q: "Where does the data come from?", a: "Labels come from the Kepler Objects of Interest catalog on Kaggle, unchanged. The light curves were fetched from NASA's MAST archive." },
+  { q: "Can I score my own light curve?", a: "Yes. The Detection Studio takes a CSV upload as well as signals from the dataset." },
+  { q: "How fair is the 90.4% accuracy?", a: "It is measured on 626 held-out signals, and the splits are grouped by star, so no star in the test set was seen in training." },
+  { q: "What is the model?", a: "A small dual-view 1D CNN with 44.6K parameters, after Shallue and Vanderburg (2018). It is an independent re-implementation and has not discovered any planet." },
+];
+
 export default function LandingPage() {
   return (
     <>
@@ -37,6 +47,7 @@ export default function LandingPage() {
         <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
           <Link href="/" className="font-semibold tracking-[0.08em]">EXOSCOPE<span className="text-muted-foreground"> AI</span></Link>
           <nav aria-label="Landing sections" className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+            <Link href="#studio" className="hover:text-foreground">Studio</Link>
             <Link href="#science" className="hover:text-foreground">Planet or impostor</Link>
             <Link href="#transit" className="hover:text-foreground">Pipeline</Link>
             <Link href="#cnn" className="hover:text-foreground">The model</Link>
@@ -79,6 +90,26 @@ export default function LandingPage() {
           </p>
         </ObservatoryHero>
 
+        <Section id="studio" eyebrow="The Detection Studio" title="Pick a signal, read the score"
+          intro={<p>
+            Choose a Kepler signal or upload a light curve, see its folded global and local views, then run the model. The
+            result shows the score, whether it agrees with the catalog, and what the backend did on the way.
+          </p>}>
+          <div className="glass overflow-hidden rounded-2xl p-1.5">
+            <Image
+              src="/landing/detection-studio.webp"
+              alt="The Detection Studio: a list of Kepler signals, the folded light curve of Kepler-448 b and its result, CONFIRMED with a score of 0.90, beside the processing steps"
+              width={2240}
+              height={1980}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="h-auto w-full rounded-xl"
+            />
+          </div>
+          <Link href="/observatory/detect" className={`${buttonVariants({ size: "lg" })} mt-6`}>
+            Open the studio <ArrowRight aria-hidden="true" />
+          </Link>
+        </Section>
+
         <Section id="science" eyebrow="01 · Planet or impostor" title="Most dips in a star's light are not planets"
           intro={<p>
             A planet is far too faint to see next to its star, so almost every known exoplanet was found indirectly. For
@@ -120,7 +151,18 @@ export default function LandingPage() {
           </div>
         </Section>
 
-        <Section id="explore" eyebrow="05 · Instruments" title="Explore the observatory">
+        <Section id="questions" eyebrow="05 · Questions" title="What the score means, and what it does not">
+          <dl className="grid gap-x-12 gap-y-8 border-t border-border pt-8 md:grid-cols-2">
+            {FAQ.map(({ q, a }) => (
+              <div key={q}>
+                <dt className="font-medium text-foreground">{q}</dt>
+                <dd className="mt-2 leading-relaxed text-muted-foreground">{a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        <Section id="explore" eyebrow="06 · Instruments" title="Explore the observatory">
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {NAV_ITEMS.map(({ href, label, description, icon: Icon }) => (
               <li key={href}>
@@ -138,9 +180,22 @@ export default function LandingPage() {
         </Section>
       </main>
 
-      <footer className="border-t border-border px-5 py-6 text-center text-xs text-muted-foreground">
-        ExoScope AI. Catalog: Kaggle arashnic/exoplanets (NASA Exoplanet Archive). Light curves: NASA Kepler mission via MAST.
-        Not affiliated with NASA.
+      <footer className="border-t border-border">
+        <div className="mx-auto w-full max-w-7xl px-5 pt-16 pb-8 sm:px-8 sm:pt-24">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <h2 className="max-w-xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Score a Kepler signal now</h2>
+            <Link href="/observatory/detect" className={buttonVariants({ size: "lg" })}>
+              Classify a signal <ArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <p aria-hidden="true" className="mt-14 select-none text-[clamp(4rem,17vw,15rem)] leading-[0.8] font-semibold tracking-[-0.06em] text-foreground/90">
+            ExoScope
+          </p>
+          <p className="mt-10 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground">
+            Catalog: Kaggle arashnic/exoplanets (NASA Exoplanet Archive). Light curves: NASA Kepler mission via MAST.
+            Not affiliated with NASA.
+          </p>
+        </div>
       </footer>
     </>
   );
