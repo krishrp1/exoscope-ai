@@ -8,7 +8,8 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import architecture from "./architecture.json";
+// In public builds next.config.ts points this at architecture.public.json (no security data).
+import architecture from "@/dev-view/architecture.json";
 import generatedJson from "./generated.json";
 import config from "./config.json";
 import type { Architecture, Generated } from "./types";
@@ -21,7 +22,10 @@ import styles from "./panel-styles";
 const data = architecture as unknown as Architecture;
 const generated = generatedJson as unknown as Generated;
 
-const TABS = [
+// Public builds (the live site) leave out security controls and findings entirely.
+const PUBLIC_BUILD = process.env.NEXT_PUBLIC_DEV_VIEW === "public";
+
+const ALL_TABS = [
   { id: "overview", label: "Overview & Stack" },
   { id: "architecture", label: "Architecture" },
   { id: "flows", label: "Flows" },
@@ -30,7 +34,8 @@ const TABS = [
   { id: "deps", label: "Dependencies" },
   { id: "state", label: "State" },
 ] as const;
-type TabId = (typeof TABS)[number]["id"];
+type TabId = (typeof ALL_TABS)[number]["id"];
+const TABS = PUBLIC_BUILD ? ALL_TABS.filter((t) => t.id !== "security") : ALL_TABS;
 
 export function DevViewPanel({ onClose }: DevViewPanelProps) {
   // A dedicated root-level container, so the app root can be made inert without
@@ -109,6 +114,7 @@ export function DevViewPanel({ onClose }: DevViewPanelProps) {
             </h2>
             <p className={styles.headerMeta}>
               Documentation generated from the code at commit <code>{generated.commit}</code> on {generated.generatedAt}. Not a live trace — nothing here runs requests.
+              {PUBLIC_BUILD ? " Public build: security controls and findings are not included." : ""}
             </p>
           </div>
           <button type="button" className={styles.closeButton} onClick={onClose} title={`Exit Dev View (Esc or ${DEV_VIEW_SHORTCUT_LABEL})`}>
@@ -141,7 +147,7 @@ export function DevViewPanel({ onClose }: DevViewPanelProps) {
           {tab === "overview" && <OverviewTab data={data} generated={generated} />}
           {tab === "architecture" && <ArchitectureTab data={data} onOpenFlow={openFlow} />}
           {tab === "flows" && <FlowsTab data={data} flowId={flowId} onFlowChange={setFlowId} />}
-          {tab === "security" && <SecurityTab data={data} />}
+          {tab === "security" && !PUBLIC_BUILD && <SecurityTab data={data} />}
           {tab === "data" && <DataTab data={data} generated={generated} onOpenFlow={openFlow} />}
           {tab === "deps" && <DepsTab generated={generated} />}
           {tab === "state" && <StateTab data={data} />}

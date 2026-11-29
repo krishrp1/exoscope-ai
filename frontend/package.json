@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "dev-view:generate": "node scripts/dev-view/generate.mjs",
     "dev-view:check": "node scripts/dev-view/check.mjs",
-    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs"
+    "dev-view:check-prod": "node scripts/dev-view/check-prod.mjs",
+    "dev-view:check-public": "node scripts/dev-view/check-prod.mjs --public"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

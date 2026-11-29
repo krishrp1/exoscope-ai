@@ -153,6 +153,14 @@ const generated = {
   database,
 };
 writeFileSync(join(appRoot, "dev-view/generated.json"), JSON.stringify(generated, null, 1) + "\n");
+
+// Public copy for live builds (NEXT_PUBLIC_DEV_VIEW=public): everything except the
+// security controls and findings, so a public site never lists its own weak spots.
+function publicCopy(narrative) {
+  return { ...narrative, controls: [], findings: { existing: [], limitations: [], risks: [], improvements: [] } };
+}
+const narrative = JSON.parse(read(join(appRoot, "dev-view/architecture.json")));
+writeFileSync(join(appRoot, "dev-view/architecture.public.json"), JSON.stringify(publicCopy(narrative), null, 1) + "\n");
 console.log(`dev-view:generate  ${config.project} @ ${generated.commit}: ${dependencies.length} deps (${dependencies.filter((d) => !d.imported).length} not imported), ` +
   `${routes.length} route files, ${serverActions.length} server actions, ${httpRoutes.length} backend routes, ` +
   `${importGraph.nodes.length} modules / ${importGraph.edges.length} imports, ${database ? database.models.length + " models" : "no database"}`);

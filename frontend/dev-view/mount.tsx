@@ -19,6 +19,7 @@ function loadPanel(): Promise<ComponentType<DevViewPanelProps>> {
   // sees a constant and drops this import, and with it the data, from production.
   if (
     process.env.NEXT_PUBLIC_DEV_VIEW === "true" ||
+    process.env.NEXT_PUBLIC_DEV_VIEW === "public" ||
     (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_DEV_VIEW !== "false")
   ) {
     return import("./panel").then((m) => m.DevViewPanel);
@@ -30,6 +31,7 @@ function loadPanel(): Promise<ComponentType<DevViewPanelProps>> {
 // evaluate it as a constant and drop this component from production builds.
 const ENABLED =
   process.env.NEXT_PUBLIC_DEV_VIEW === "true" ||
+  process.env.NEXT_PUBLIC_DEV_VIEW === "public" ||
   (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_DEV_VIEW !== "false");
 
 const closedOnServer = () => false;

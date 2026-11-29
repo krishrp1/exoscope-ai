@@ -180,6 +180,12 @@ for (const [name, text] of [["architecture.json", narrativeText], ["generated.js
   }
 }
 
+// ---- the public copy (live builds) must match the spec minus security content
+const publicPath = join(appRoot, "dev-view/architecture.public.json");
+const expectedPublic = JSON.stringify({ ...data, controls: [], findings: { existing: [], limitations: [], risks: [], improvements: [] } }, null, 1) + "\n";
+if (!existsSync(publicPath)) fail("architecture.public.json", "missing — run dev-view:generate");
+else if (readFileSync(publicPath, "utf8") !== expectedPublic) fail("architecture.public.json", "out of date with architecture.json — run dev-view:generate");
+
 // ---- freshness
 try {
   const head = execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: repoRoot, encoding: "utf8" }).trim();
